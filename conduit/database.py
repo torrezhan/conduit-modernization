@@ -6,6 +6,7 @@ from sqlalchemy.orm import relationship
 
 from .extensions import db
 
+
 def utcnow():
     """Naive UTC timestamp (replaces the deprecated ``datetime.utcnow``)."""
     return dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
@@ -15,6 +16,7 @@ def utcnow():
 Column = db.Column
 relationship = relationship
 Model = db.Model
+
 
 # From Mike Bayer's "Building the app" talk
 # https://speakerdeck.com/zzzeek/building-the-app
