@@ -72,6 +72,8 @@ def update_article(slug, **kwargs):
 @jwt_required()
 def delete_article(slug):
     article = Article.query.filter_by(slug=slug, author_id=current_user.profile.id).first()
+    if not article:
+        raise InvalidUsage.article_not_found()
     article.delete()
     return '', 200
 
@@ -165,5 +167,7 @@ def delete_comment_on_article(slug, cid):
         raise InvalidUsage.article_not_found()
 
     comment = article.comments.filter_by(id=cid, author=current_user.profile).first()
+    if not comment:
+        raise InvalidUsage.comment_not_found()
     comment.delete()
     return '', 200

@@ -86,7 +86,7 @@ class Article(SurrogatePK, Model):
         return False
 
     def is_favourite(self, profile):
-        return bool(self.query.filter(favoriter_assoc.c.favoriter == profile.id).count())
+        return self.favoriters.filter(UserProfile.id == profile.id).count() > 0
 
     def add_tag(self, tag):
         if tag not in self.tagList:
@@ -107,6 +107,5 @@ class Article(SurrogatePK, Model):
     @property
     def favorited(self):
         if current_user:
-            profile = current_user.profile
-            return self.query.join(Article.favoriters).filter(UserProfile.id == profile.id).count() == 1
+            return self.is_favourite(current_user.profile)
         return False
