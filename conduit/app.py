@@ -37,9 +37,9 @@ def register_extensions(app):
 def register_blueprints(app):
     """Register Flask blueprints."""
     origins = app.config.get('CORS_ORIGIN_WHITELIST', '*')
-    cors.init_app(user.views.blueprint, origins=origins)
-    cors.init_app(profile.views.blueprint, origins=origins)
-    cors.init_app(articles.views.blueprint, origins=origins)
+    # Flask >= 2.3 forbids modifying a blueprint after its first registration,
+    # so CORS is configured once on the application for the whole /api prefix.
+    cors.init_app(app, resources={r'/api/*': {'origins': origins}})
 
     app.register_blueprint(user.views.blueprint)
     app.register_blueprint(profile.views.blueprint)
