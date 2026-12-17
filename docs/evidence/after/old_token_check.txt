@@ -1,0 +1,2 @@
+old-style integer sub -> 422 {'msg': 'Subject must be a string'}
+new-style string sub -> 200 {'user': {'bio': None, 'createdAt': '2026-12-17T22:26:52.928135', 'email': 'a@example.com', 'image': None, 'token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwidHlwZSI6ImFjY2VzcyIsImZyZXNoIjpmYWxzZSwianRpIjoieSIsImlhdCI6MTc5NzU0NjQxMiwibmJmIjoxNzk3NTQ2NDEyLCJleHAiOjE3OTc2MzI4MTJ9.9iGTHRTl1vkRTs3No0KHb2zqg4UoDQdwxvOZSal_Hrc', 'updatedAt': '2026-12-17T22:26:52.928146', 'username': 'a'}}
