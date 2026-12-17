@@ -4,10 +4,14 @@ import os
 from datetime import timedelta
 
 
+DEV_SECRET = 'dev-only-insecure-secret-key-change-me!'
+
+
 class Config(object):
     """Base configuration."""
 
-    SECRET_KEY = os.environ.get('CONDUIT_SECRET', 'secret-key')  # TODO: Change me
+    # Production must provide CONDUIT_SECRET (>= 32 chars); dev/test fall back to a fixed key.
+    SECRET_KEY = os.environ.get('CONDUIT_SECRET', DEV_SECRET)
     APP_DIR = os.path.abspath(os.path.dirname(__file__))  # This directory
     PROJECT_ROOT = os.path.abspath(os.path.join(APP_DIR, os.pardir))
     BCRYPT_LOG_ROUNDS = 13

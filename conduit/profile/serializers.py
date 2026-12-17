@@ -1,4 +1,4 @@
-from marshmallow import Schema, fields, pre_load, post_dump
+from marshmallow import EXCLUDE, Schema, fields, pre_load, post_dump
 
 
 class ProfileSchema(Schema):
@@ -9,7 +9,7 @@ class ProfileSchema(Schema):
     image = fields.Url()
     following = fields.Boolean()
     # ugly hack.
-    profile = fields.Nested('self', exclude=('profile',), default=True, load_only=True)
+    profile = fields.Nested(lambda: ProfileSchema(exclude=('profile',)), dump_default=True, load_only=True)
 
     @pre_load
     def make_user(self, data, **kwargs):
@@ -20,7 +20,7 @@ class ProfileSchema(Schema):
         return {'profile': data}
 
     class Meta:
-        strict = True
+        unknown = EXCLUDE  # keep legacy behaviour: ignore unknown input fields
 
 
 profile_schema = ProfileSchema()

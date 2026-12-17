@@ -1,6 +1,6 @@
 # coding: utf-8
 
-from marshmallow import Schema, fields, pre_load, post_dump
+from marshmallow import EXCLUDE, Schema, fields, pre_load, post_dump
 
 
 class UserSchema(Schema):
@@ -13,7 +13,7 @@ class UserSchema(Schema):
     createdAt = fields.DateTime(attribute='created_at', dump_only=True)
     updatedAt = fields.DateTime(attribute='updated_at')
     # ugly hack.
-    user = fields.Nested('self', exclude=('user',), default=True, load_only=True)
+    user = fields.Nested(lambda: UserSchema(exclude=('user',)), dump_default=True, load_only=True)
 
     @pre_load
     def make_user(self, data, **kwargs):
@@ -31,7 +31,7 @@ class UserSchema(Schema):
         return {'user': data}
 
     class Meta:
-        strict = True
+        unknown = EXCLUDE  # keep legacy behaviour: ignore unknown input fields
 
 
 user_schema = UserSchema()

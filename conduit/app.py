@@ -4,7 +4,7 @@ from flask import Flask
 from conduit.extensions import bcrypt, cache, db, migrate, jwt, cors
 
 from conduit import commands, user, profile, articles
-from conduit.settings import ProdConfig
+from conduit.settings import DEV_SECRET, ProdConfig
 from conduit.exceptions import InvalidUsage
 
 
@@ -17,12 +17,21 @@ def create_app(config_object=ProdConfig):
     app = Flask(__name__.split('.')[0])
     app.url_map.strict_slashes = False
     app.config.from_object(config_object)
+    _check_secret(app)
     register_extensions(app)
     register_blueprints(app)
     register_errorhandlers(app)
     register_shellcontext(app)
     register_commands(app)
     return app
+
+
+def _check_secret(app):
+    """Fail fast in production if the signing key is the dev default or too short."""
+    if app.config.get('ENV') == 'prod':
+        key = app.config.get('SECRET_KEY') or ''
+        if key == DEV_SECRET or len(key) < 32:
+            raise RuntimeError('CONDUIT_SECRET must be set to a random value of at least 32 characters in production')
 
 
 def register_extensions(app):

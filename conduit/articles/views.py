@@ -1,12 +1,11 @@
 # coding: utf-8
 
-import datetime as dt
-
 from flask import Blueprint, jsonify
 from flask_apispec import marshal_with, use_kwargs
 from flask_jwt_extended import current_user, jwt_required
 from marshmallow import fields
 
+from conduit.database import utcnow
 from conduit.exceptions import InvalidUsage
 from conduit.user.models import User
 from .models import Article, Tags, Comment
@@ -63,7 +62,7 @@ def update_article(slug, **kwargs):
     article = Article.query.filter_by(slug=slug, author_id=current_user.profile.id).first()
     if not article:
         raise InvalidUsage.article_not_found()
-    article.update(updatedAt=dt.datetime.utcnow(), **kwargs)
+    article.update(updatedAt=utcnow(), **kwargs)
     article.save()
     return article
 

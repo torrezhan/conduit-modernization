@@ -1,12 +1,10 @@
 # coding: utf-8
 
-import datetime as dt
-
 from flask_jwt_extended import current_user
 from slugify import slugify
 
 from conduit.database import (Model, SurrogatePK, db, Column,
-                              reference_col, relationship)
+                              reference_col, relationship, utcnow)
 from conduit.profile.models import UserProfile
 
 favoriter_assoc = db.Table("favoritor_assoc",
@@ -36,8 +34,8 @@ class Comment(Model, SurrogatePK):
 
     id = db.Column(db.Integer, primary_key=True)
     body = Column(db.Text)
-    createdAt = Column(db.DateTime, nullable=False, default=dt.datetime.utcnow)
-    updatedAt = Column(db.DateTime, nullable=False, default=dt.datetime.utcnow)
+    createdAt = Column(db.DateTime, nullable=False, default=utcnow)
+    updatedAt = Column(db.DateTime, nullable=False, default=utcnow)
     author_id = reference_col('userprofile', nullable=False)
     author = relationship('UserProfile', backref=db.backref('comments'))
     article_id = reference_col('article', nullable=False)
@@ -54,8 +52,8 @@ class Article(SurrogatePK, Model):
     title = Column(db.String(100), nullable=False)
     description = Column(db.Text, nullable=False)
     body = Column(db.Text)
-    createdAt = Column(db.DateTime, nullable=False, default=dt.datetime.utcnow)
-    updatedAt = Column(db.DateTime, nullable=False, default=dt.datetime.utcnow)
+    createdAt = Column(db.DateTime, nullable=False, default=utcnow)
+    updatedAt = Column(db.DateTime, nullable=False, default=utcnow)
     author_id = reference_col('userprofile', nullable=False)
     author = relationship('UserProfile', backref=db.backref('articles'))
     favoriters = relationship(

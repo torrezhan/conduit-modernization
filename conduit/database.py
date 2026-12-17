@@ -1,8 +1,15 @@
 # -*- coding: utf-8 -*-
 """Database module, including the SQLAlchemy database object and DB-related utilities."""
+import datetime as dt
+
 from sqlalchemy.orm import relationship
 
 from .extensions import db
+
+def utcnow():
+    """Naive UTC timestamp (replaces the deprecated ``datetime.utcnow``)."""
+    return dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
+
 
 # Alias common SQLAlchemy names
 Column = db.Column

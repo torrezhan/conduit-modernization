@@ -1,8 +1,6 @@
 # -*- coding: utf-8 -*-
 """User models."""
-import datetime as dt
-
-from conduit.database import Column, Model, SurrogatePK, db
+from conduit.database import Column, Model, SurrogatePK, db, utcnow
 from conduit.extensions import bcrypt
 
 
@@ -12,8 +10,8 @@ class User(SurrogatePK, Model):
     username = Column(db.String(80), unique=True, nullable=False)
     email = Column(db.String(100), unique=True, nullable=False)
     password = Column(db.LargeBinary(128), nullable=True)
-    created_at = Column(db.DateTime, nullable=False, default=dt.datetime.utcnow)
-    updated_at = Column(db.DateTime, nullable=False, default=dt.datetime.utcnow)
+    created_at = Column(db.DateTime, nullable=False, default=utcnow)
+    updated_at = Column(db.DateTime, nullable=False, default=utcnow)
     bio = Column(db.String(300), nullable=True)
     image = Column(db.String(120), nullable=True)
     token: str = ''

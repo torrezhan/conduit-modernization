@@ -1,6 +1,6 @@
 # coding: utf-8
 
-from marshmallow import Schema, fields, pre_load, post_dump
+from marshmallow import EXCLUDE, Schema, fields, pre_load, post_dump
 
 from conduit.profile.serializers import ProfileSchema
 
@@ -17,7 +17,7 @@ class ArticleSchema(Schema):
     body = fields.Str()
     updatedAt = fields.DateTime(dump_only=True)
     author = fields.Nested(ProfileSchema)
-    article = fields.Nested('self', exclude=('article',), default=True, load_only=True)
+    article = fields.Nested(lambda: ArticleSchema(exclude=('article',)), dump_default=True, load_only=True)
     tagList = fields.List(fields.Str())
     favoritesCount = fields.Int(dump_only=True)
     favorited = fields.Bool(dump_only=True)
@@ -32,7 +32,7 @@ class ArticleSchema(Schema):
         return {'article': data}
 
     class Meta:
-        strict = True
+        unknown = EXCLUDE  # keep legacy behaviour: ignore unknown input fields
 
 
 class ArticleSchemas(ArticleSchema):
@@ -55,7 +55,7 @@ class CommentSchema(Schema):
     id = fields.Int()
 
     # for the envelope
-    comment = fields.Nested('self', exclude=('comment',), default=True, load_only=True)
+    comment = fields.Nested(lambda: CommentSchema(exclude=('comment',)), dump_default=True, load_only=True)
 
     @pre_load
     def make_comment(self, data, **kwargs):
@@ -67,7 +67,7 @@ class CommentSchema(Schema):
         return {'comment': data}
 
     class Meta:
-        strict = True
+        unknown = EXCLUDE  # keep legacy behaviour: ignore unknown input fields
 
 
 class CommentsSchema(CommentSchema):
