@@ -1,0 +1,157 @@
+conduit/extensions.py
+    M 21:4 CRUDMixin.update - A (4)
+    C 12:0 CRUDMixin - A (3)
+    M 27:4 CRUDMixin.save - A (2)
+    M 34:4 CRUDMixin.delete - A (2)
+    M 16:4 CRUDMixin.create - A (1)
+conduit/commands.py
+    F 70:0 urls - C (14)
+    F 28:0 lint - B (6)
+    F 51:0 clean - A (5)
+    F 18:0 test - A (1)
+conduit/settings.py
+    C 7:0 Config - A (1)
+    C 32:0 ProdConfig - A (1)
+    C 41:0 DevConfig - A (1)
+    C 54:0 TestConfig - A (1)
+conduit/exceptions.py
+    C 15:0 InvalidUsage - A (2)
+    M 18:4 InvalidUsage.__init__ - A (2)
+    F 4:0 template - A (1)
+    M 25:4 InvalidUsage.to_json - A (1)
+    M 30:4 InvalidUsage.user_not_found - A (1)
+    M 34:4 InvalidUsage.user_already_registered - A (1)
+    M 38:4 InvalidUsage.unknown_error - A (1)
+    M 42:4 InvalidUsage.article_not_found - A (1)
+    M 46:4 InvalidUsage.comment_not_owned - A (1)
+conduit/database.py
+    C 15:0 SurrogatePK - A (4)
+    M 25:4 SurrogatePK.get_by_id - A (3)
+    F 34:0 reference_col - A (1)
+conduit/app.py
+    F 11:0 create_app - A (1)
+    F 28:0 register_extensions - A (1)
+    F 37:0 register_blueprints - A (1)
+    F 49:0 register_errorhandlers - A (1)
+    F 59:0 register_shellcontext - A (1)
+    F 75:0 register_commands - A (1)
+conduit/utils.py
+    F 6:0 jwt_identity - A (1)
+    F 10:0 identity_loader - A (1)
+conduit/user/serializers.py
+    C 6:0 UserSchema - A (3)
+    M 19:4 UserSchema.make_user - A (3)
+    M 30:4 UserSchema.dump_user - A (1)
+conduit/user/models.py
+    C 9:0 User - A (2)
+    M 21:4 User.__init__ - A (2)
+    M 29:4 User.set_password - A (1)
+    M 33:4 User.check_password - A (1)
+    M 37:4 User.__repr__ - A (1)
+conduit/user/views.py
+    F 34:0 login_user - A (3)
+    F 57:0 update_user - A (3)
+    F 20:0 register_user - A (2)
+    F 46:0 get_user - A (1)
+conduit/articles/serializers.py
+    C 12:0 ArticleSchema - A (2)
+    C 38:0 ArticleSchemas - A (2)
+    C 50:0 CommentSchema - A (2)
+    C 73:0 CommentsSchema - A (2)
+    C 8:0 TagSchema - A (1)
+    M 26:4 ArticleSchema.make_article - A (1)
+    M 30:4 ArticleSchema.dump_article - A (1)
+    M 41:4 ArticleSchemas.dump_article - A (1)
+    M 46:4 ArticleSchemas.dump_articles - A (1)
+    M 61:4 CommentSchema.make_comment - A (1)
+    M 65:4 CommentSchema.dump_comment - A (1)
+    M 76:4 CommentsSchema.dump_comment - A (1)
+    M 81:4 CommentsSchema.make_comment - A (1)
+conduit/articles/models.py
+    C 21:0 Tags - A (2)
+    C 34:0 Comment - A (2)
+    C 49:0 Article - A (2)
+    M 72:4 Article.__init__ - A (2)
+    M 76:4 Article.favourite - A (2)
+    M 82:4 Article.unfavourite - A (2)
+    M 91:4 Article.add_tag - A (2)
+    M 97:4 Article.remove_tag - A (2)
+    M 108:4 Article.favorited - A (2)
+    M 27:4 Tags.__init__ - A (1)
+    M 30:4 Tags.__repr__ - A (1)
+    M 45:4 Comment.__init__ - A (1)
+    M 88:4 Article.is_favourite - A (1)
+    M 104:4 Article.favoritesCount - A (1)
+conduit/articles/views.py
+    F 28:0 get_articles - A (4)
+    F 43:0 make_article - A (4)
+    F 61:0 update_article - A (2)
+    F 81:0 get_article - A (2)
+    F 91:0 favorite_an_article - A (2)
+    F 104:0 unfavorite_an_article - A (2)
+    F 128:0 get_tags - A (2)
+    F 139:0 get_comments - A (2)
+    F 150:0 make_comment_on_article - A (2)
+    F 161:0 delete_comment_on_article - A (2)
+    F 72:0 delete_article - A (1)
+    F 118:0 articles_feed - A (1)
+conduit/profile/serializers.py
+    C 4:0 ProfileSchema - A (2)
+    M 15:4 ProfileSchema.make_user - A (1)
+    M 19:4 ProfileSchema.dump_user - A (1)
+conduit/profile/models.py
+    M 33:4 UserProfile.follow - A (3)
+    M 39:4 UserProfile.unfollow - A (3)
+    C 12:0 UserProfile - A (2)
+    M 46:4 UserProfile.following - A (2)
+    M 27:4 UserProfile.__init__ - A (1)
+    M 30:4 UserProfile.is_following - A (1)
+    M 52:4 UserProfile.username - A (1)
+    M 56:4 UserProfile.bio - A (1)
+    M 60:4 UserProfile.image - A (1)
+    M 64:4 UserProfile.email - A (1)
+conduit/profile/views.py
+    F 17:0 get_profile - A (2)
+    F 27:0 follow_user - A (2)
+    F 39:0 unfollow_user - A (2)
+
+100 blocks (classes, functions, methods) analyzed.
+Average complexity: A (1.84)
+
+conduit/extensions.py - A (68.65)
+conduit/__init__.py - A (100.00)
+conduit/commands.py - A (51.75)
+conduit/settings.py - A (83.26)
+conduit/exceptions.py - A (60.37)
+conduit/database.py - A (95.56)
+conduit/compat.py - A (96.97)
+conduit/app.py - A (100.00)
+conduit/utils.py - A (100.00)
+conduit/user/serializers.py - A (83.72)
+conduit/user/__init__.py - A (100.00)
+conduit/user/models.py - A (100.00)
+conduit/user/views.py - A (65.35)
+conduit/articles/serializers.py - A (100.00)
+conduit/articles/__init__.py - A (100.00)
+conduit/articles/models.py - A (50.10)
+conduit/articles/views.py - A (54.01)
+conduit/profile/serializers.py - A (100.00)
+conduit/profile/__init__.py - A (100.00)
+conduit/profile/models.py - A (57.77)
+conduit/profile/views.py - A (68.26)
+
+** Total **
+    LOC: 1090
+    LLOC: 764
+    SLOC: 766
+    Comments: 51
+    Single comments: 71
+    Multi: 18
+    Blank: 235
+    - Comment Stats
+        (C % L): 5%
+        (C % S): 7%
+        (C + M % L): 6%
+
+flake8 violations (max-line-length=120):
+3

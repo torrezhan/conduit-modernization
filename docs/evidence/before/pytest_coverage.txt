@@ -1,0 +1,74 @@
+....F...........................                                         [100%]
+=================================== FAILURES ===================================
+______________ TestArticleViews.test_make_comment_correct_schema _______________
+
+self = <tests.test_articles.TestArticleViews object at 0x7fa0a88d93d0>
+testapp = <webtest.app.TestApp object at 0x7fa0a89209d0>, user = <User('user4')>
+
+    def test_make_comment_correct_schema(self, testapp, user):
+        from conduit.profile.serializers import profile_schema
+        user = user.get()
+        resp = testapp.post_json(url_for('user.login_user'), {'user': {
+            'email': user.email,
+            'password': 'myprecious'
+        }})
+    
+        token = str(resp.json['user']['token'])
+        resp = testapp.post_json(url_for('articles.make_article'), {
+            "article": {
+                "title": "How to train your dragon",
+                "description": "Ever wonder how?",
+                "body": "You have to believe",
+                "tagList": ["reactjs", "angularjs", "dragons"]
+            }
+        }, headers={
+            'Authorization': 'Token {}'.format(token)
+        })
+        slug = resp.json['article']['slug']
+        # make a comment
+        resp = testapp.post_json(url_for('articles.make_comment_on_article', slug=slug), {
+            "comment": {
+                "createdAt": datetime.now().isoformat(),
+                "body": "You have to believe",
+            }
+        }, headers={
+            'Authorization': 'Token {}'.format(token)
+        })
+    
+        # check
+        authorp = resp.json['comment']['author']
+        del authorp['following']
+        # assert profile_schema.dump(user).data['profile'] == authorp
+>       assert profile_schema.dump(user)['profile'] == authorp
+E       TypeError: tuple indices must be integers or slices, not str
+
+tests/test_articles.py:136: TypeError
+
+---------- coverage: platform linux, python 3.8.20-final-0 -----------
+Name                              Stmts   Miss  Cover
+-----------------------------------------------------
+conduit/__init__.py                   0      0   100%
+conduit/app.py                       44      1    98%
+conduit/articles/__init__.py          1      0   100%
+conduit/articles/models.py           73      5    93%
+conduit/articles/serializers.py      61      3    95%
+conduit/articles/views.py           121     36    70%
+conduit/commands.py                  79     57    28%
+conduit/compat.py                    13      5    62%
+conduit/database.py                  15      0   100%
+conduit/exceptions.py                34      3    91%
+conduit/extensions.py                32      2    94%
+conduit/profile/__init__.py           1      0   100%
+conduit/profile/models.py            40      0   100%
+conduit/profile/serializers.py       19      1    95%
+conduit/profile/views.py             35      2    94%
+conduit/settings.py                  31      0   100%
+conduit/user/__init__.py              1      0   100%
+conduit/user/models.py               24      0   100%
+conduit/user/serializers.py          26      2    92%
+conduit/user/views.py                51      2    96%
+conduit/utils.py                      5      0   100%
+-----------------------------------------------------
+TOTAL                               706    119    83%
+
+1 failed, 31 passed in 1.31 seconds
